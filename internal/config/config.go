@@ -10,18 +10,16 @@ import (
 
 // Config holds validated runtime configuration loaded from environment variables.
 type Config struct {
-	Host                string
-	Port                string
-	AppEnv              string
-	CookieSecure        bool
-	SiteURL             string
-	ContactEmail        string
-	GitHubURL           string
-	CVURL               string
-	HostLabel           string
-	TelemetryFullKernel bool
-	DatabaseURL         string
-	ValkeyURL           string
+	Host         string
+	Port         string
+	AppEnv       string
+	CookieSecure bool
+	SiteURL      string
+	ContactEmail string
+	GitHubURL    string
+	CVURL        string
+	DatabaseURL  string
+	ValkeyURL    string
 }
 
 // Load parses configuration from environment variables with safe defaults.
@@ -38,18 +36,16 @@ func Load() (Config, error) {
 	cookieSecure := getEnvBool("COOKIE_SECURE", appEnv == "production")
 
 	return Config{
-		Host:                getEnv("HOST", "0.0.0.0"),
-		Port:                port,
-		AppEnv:              appEnv,
-		CookieSecure:        cookieSecure,
-		SiteURL:             strings.TrimRight(getEnv("SITE_URL", "http://localhost:"+port), "/"),
-		ContactEmail:        getEnv("CONTACT_EMAIL", "ngxid18@gmail.com"),
-		GitHubURL:           getEnv("GITHUB_URL", "https://github.com/NGxID18"),
-		CVURL:               strings.TrimSpace(os.Getenv("CV_URL")),
-		HostLabel:           strings.TrimSpace(os.Getenv("HOST_LABEL")),
-		TelemetryFullKernel: getEnvBool("TELEMETRY_FULL_KERNEL", false),
-		DatabaseURL:         strings.TrimSpace(os.Getenv("DATABASE_URL")),
-		ValkeyURL:           strings.TrimSpace(os.Getenv("VALKEY_URL")),
+		Host:         getEnv("HOST", "0.0.0.0"),
+		Port:         port,
+		AppEnv:       appEnv,
+		CookieSecure: cookieSecure,
+		SiteURL:      strings.TrimRight(getEnv("SITE_URL", "http://localhost:"+port), "/"),
+		ContactEmail: getEnv("CONTACT_EMAIL", "ngxid18@gmail.com"),
+		GitHubURL:    getEnv("GITHUB_URL", "https://github.com/NGxID18"),
+		CVURL:        strings.TrimSpace(os.Getenv("CV_URL")),
+		DatabaseURL:  strings.TrimSpace(os.Getenv("DATABASE_URL")),
+		ValkeyURL:    strings.TrimSpace(os.Getenv("VALKEY_URL")),
 	}, nil
 }
 

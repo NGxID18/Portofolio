@@ -30,11 +30,6 @@ func (h *Handler) handleStatic(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if strings.HasSuffix(cleaned, "htmx.min.js") {
-		w.Header().Set("Cache-Control", "public, max-age=86400")
-	} else {
-		w.Header().Set("Cache-Control", "public, max-age=3600")
-	}
-
+	w.Header().Set("Cache-Control", "public, max-age=3600")
 	http.ServeFileFS(w, r, h.staticFS, cleaned)
 }

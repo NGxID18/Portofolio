@@ -13,7 +13,6 @@ import (
 	"github.com/NGxID18/Portofolio/internal/config"
 	"github.com/NGxID18/Portofolio/internal/handler"
 	"github.com/NGxID18/Portofolio/internal/store"
-	"github.com/NGxID18/Portofolio/internal/telemetry"
 	"github.com/NGxID18/Portofolio/web"
 )
 
@@ -32,11 +31,9 @@ func main() {
 	}
 	logger := slog.New(logHandler)
 
-	tel := telemetry.NewCollector(cfg.HostLabel, cfg.TelemetryFullKernel)
-	contentStore := store.NewSeedContentStore()
-	cliLimiter := store.NewMemoryRateLimiter(30, time.Minute)
+	projectStore := store.NewSeedContentStore()
 
-	h, err := handler.New(cfg, logger, tel, contentStore, contentStore, cliLimiter, web.StaticFS)
+	h, err := handler.New(cfg, logger, projectStore, web.StaticFS)
 	if err != nil {
 		logger.Error("handler_init_failed", "error", err)
 		os.Exit(1)

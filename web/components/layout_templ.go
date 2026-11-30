@@ -102,46 +102,20 @@ func Layout(meta PageMeta) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<link rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060713'/%3E%3Ctext x='5' y='22' font-family='monospace' font-weight='700' font-size='16' fill='%23f5b847'%3E%3E_%3C/text%3E%3C/svg%3E\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400..800;1,400..800&display=swap\" rel=\"stylesheet\"><link rel=\"stylesheet\" href=\"/static/css/output.css\"><script src=\"/static/js/htmx.min.js\" defer></script><script src=\"/static/js/app.js\" defer></script></head><body class=\"bg-[#060713] text-[#e2e8f0] font-mono antialiased selection:bg-[#f5b847]/35 selection:text-[#fcd67c] min-h-screen relative overflow-x-clip blueprint-grid\"><!-- GPU-friendly Ambient Glows --><div class=\"fixed inset-0 pointer-events-none overflow-hidden z-0\" aria-hidden=\"true\"><div class=\"ambient-glow-blue absolute -top-44 -right-24 w-[42rem] h-[42rem] rounded-full\"></div><div class=\"ambient-glow-violet absolute top-[26%] -left-48 w-[44rem] h-[44rem] rounded-full\"></div><div class=\"ambient-glow-amber absolute -bottom-28 right-[8%] w-[36rem] h-[36rem] rounded-full\"></div></div><!-- Accessible Toast Container --><div id=\"toast-container\" role=\"status\" aria-live=\"polite\" class=\"fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none font-mono\"></div><!-- Sticky Header --><header class=\"sticky top-0 z-40 backdrop-blur-xl bg-[#060713]/85 border-b border-[#7c69d8]/20\"><div class=\"w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4\"><a href=\"/\" class=\"flex items-center gap-1.5 font-bold text-base sm:text-lg text-[#f5b847] hover:text-[#fcd67c] transition-colors shrink-0\"><span class=\"text-[#7c69d8]/75\">~/</span>ngxid18<span class=\"animate-pulse text-[#f5b847]\" aria-hidden=\"true\">_</span></a><nav aria-label=\"Primary Navigation\" class=\"hidden md:flex items-center gap-1 text-xs text-slate-400\"><a href=\"/#about\" class=\"px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors\">About</a> <a href=\"/#system\" class=\"px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors\">Telemetry</a> <a href=\"/#projects\" class=\"px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors\">Projects</a> <a href=\"/#writeups\" class=\"px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors\">Write-ups</a> <a href=\"/#competency\" class=\"px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors\">Skills</a> <a href=\"/#contact\" class=\"px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors\">Contact</a></nav><div class=\"flex items-center gap-2.5\"><div class=\"hidden xl:flex items-center gap-2 text-[11px] font-mono text-slate-400 border border-[#7c69d8]/25 px-3 py-1 rounded-full bg-white/[0.02]\"><span class=\"w-1.5 h-1.5 rounded-full bg-[#f5b847]\" aria-hidden=\"true\"></span> <span class=\"text-slate-300 truncate max-w-[11rem]\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<link rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060713'/%3E%3Ctext x='5' y='22' font-family='monospace' font-weight='700' font-size='16' fill='%23f5b847'%3E%3E_%3C/text%3E%3C/svg%3E\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400..800;1,400..800&display=swap\" rel=\"stylesheet\"><link rel=\"stylesheet\" href=\"/static/css/output.css\"><script src=\"/static/js/app.js\" defer></script></head><body class=\"bg-[#060713] text-[#e2e8f0] font-mono antialiased selection:bg-[#f5b847]/35 selection:text-[#fcd67c] min-h-screen relative overflow-x-clip blueprint-grid flex flex-col\"><!-- GPU-friendly Ambient Glows --><div class=\"fixed inset-0 pointer-events-none overflow-hidden z-0\" aria-hidden=\"true\"><div class=\"ambient-glow-blue absolute -top-44 -right-24 w-[42rem] h-[42rem] rounded-full\"></div><div class=\"ambient-glow-violet absolute top-[26%] -left-48 w-[44rem] h-[44rem] rounded-full\"></div><div class=\"ambient-glow-amber absolute -bottom-28 right-[8%] w-[36rem] h-[36rem] rounded-full\"></div></div><!-- Accessible Toast Container --><div id=\"toast-container\" role=\"status\" aria-live=\"polite\" class=\"fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none font-mono\"></div><!-- Sticky Header --><header class=\"sticky top-0 z-40 backdrop-blur-xl bg-[#060713]/85 border-b border-[#7c69d8]/20\"><div class=\"w-full max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4\"><a href=\"/\" class=\"flex items-center gap-1.5 font-bold text-base sm:text-lg text-[#f5b847] hover:text-[#fcd67c] transition-colors shrink-0\"><span class=\"text-[#7c69d8]/75\">~/</span>ngxid18<span class=\"animate-pulse text-[#f5b847]\" aria-hidden=\"true\">_</span></a><nav aria-label=\"Primary Navigation\" class=\"hidden md:flex items-center gap-1 text-xs text-slate-400\"><a href=\"/#about\" class=\"px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors\">About</a> <a href=\"/#projects\" class=\"px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors\">Projects</a> <a href=\"/#contact\" class=\"px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors\">Contact</a></nav><div class=\"flex items-center gap-2\"><a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var7 string
-		templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(meta.OSLabel)
+		templ_7745c5c3_Var7, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(meta.GitHubURL)).ResolveURL(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/layout.templ`, Line: 55, Col: 73}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/layout.templ`, Line: 50, Col: 43}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</span> <span class=\"text-white/15\" aria-hidden=\"true\">|</span> <span class=\"text-[#c4b5fd]\">")
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var8 string
-		templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(meta.Arch)
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/layout.templ`, Line: 57, Col: 47}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</span></div><a href=\"")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		var templ_7745c5c3_Var9 string
-		templ_7745c5c3_Var9, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(meta.GitHubURL)).ResolveURL(ctx)
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/layout.templ`, Line: 61, Col: 43}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"p-2 text-slate-300 hover:text-[#f5b847] hover:bg-white/[0.05] rounded-lg transition-colors\" title=\"GitHub Profile\" aria-label=\"GitHub Profile\"><svg class=\"w-5 h-5 fill-current\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z\"></path></svg></a> <button id=\"mobile-nav-toggle\" type=\"button\" aria-controls=\"mobile-nav-menu\" aria-expanded=\"false\" aria-label=\"Toggle navigation menu\" class=\"md:hidden p-2 text-slate-300 hover:text-[#f5b847] hover:bg-white/[0.05] rounded-lg border border-[#7c69d8]/25 transition-colors cursor-pointer\"><svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 6h16M4 12h16M4 18h16\"></path></svg></button></div></div><!-- Mobile Navigation Drawer --><nav id=\"mobile-nav-menu\" aria-label=\"Mobile Navigation\" class=\"hidden md:hidden border-t border-[#7c69d8]/15 bg-[#060713]/95 px-4 py-3 space-y-1 text-xs text-slate-300\"><a href=\"/#about\" class=\"block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]\">About</a> <a href=\"/#system\" class=\"block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]\">Telemetry &amp; CLI</a> <a href=\"/#projects\" class=\"block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]\">Projects</a> <a href=\"/#writeups\" class=\"block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]\">Write-ups</a> <a href=\"/#competency\" class=\"block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]\">Technical Skills</a> <a href=\"/#contact\" class=\"block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]\">Contact &amp; CV</a></nav></header><main class=\"relative z-10 w-full py-10 sm:py-14 space-y-20 sm:space-y-28\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"p-2 text-slate-300 hover:text-[#f5b847] hover:bg-white/[0.05] rounded-lg transition-colors\" title=\"GitHub Profile\" aria-label=\"GitHub Profile\"><svg class=\"w-5 h-5 fill-current\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z\"></path></svg></a> <button id=\"mobile-nav-toggle\" type=\"button\" aria-controls=\"mobile-nav-menu\" aria-expanded=\"false\" aria-label=\"Toggle navigation menu\" class=\"md:hidden p-2 text-slate-300 hover:text-[#f5b847] hover:bg-white/[0.05] rounded-lg border border-[#7c69d8]/25 transition-colors cursor-pointer\"><svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 6h16M4 12h16M4 18h16\"></path></svg></button></div></div><!-- Mobile Navigation Drawer --><nav id=\"mobile-nav-menu\" aria-label=\"Mobile Navigation\" class=\"hidden md:hidden border-t border-[#7c69d8]/15 bg-[#060713]/95 px-4 py-3 space-y-1 text-xs text-slate-300\"><a href=\"/#about\" class=\"block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]\">About</a> <a href=\"/#projects\" class=\"block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]\">Projects</a> <a href=\"/#contact\" class=\"block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]\">Contact</a></nav></header><main class=\"relative z-10 flex-1 w-full py-14 sm:py-20 space-y-20 sm:space-y-24\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -149,20 +123,20 @@ func Layout(meta PageMeta) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</main><footer class=\"relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 pt-6 border-t border-[#7c69d8]/15 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3\"><div>&copy; 2026 Fitznigel Diamond Daniel Ginting (<span class=\"text-[#c4b5fd]\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</main><footer class=\"relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 border-t border-[#7c69d8]/15 flex items-center justify-between text-xs text-slate-500\"><span>&copy; 2026 Fitznigel Diamond Daniel Ginting (<span class=\"text-[#c4b5fd]\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var10 string
-		templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs("@ngxid18")
+		var templ_7745c5c3_Var8 string
+		templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs("@ngxid18")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/layout.templ`, Line: 105, Col: 92}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/layout.templ`, Line: 90, Col: 97}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</span>)</div><div class=\"text-center sm:text-right text-[11px] sm:text-xs\">Go 1.24+ &bull; templ &bull; HTMX &bull; Tailwind v4 &bull; Distroless OCI</div></footer></body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</span>)</span></footer></body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

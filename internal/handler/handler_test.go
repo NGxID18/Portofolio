@@ -7,11 +7,9 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/NGxID18/Portofolio/internal/config"
 	"github.com/NGxID18/Portofolio/internal/store"
-	"github.com/NGxID18/Portofolio/internal/telemetry"
 	"github.com/NGxID18/Portofolio/web"
 )
 
@@ -26,11 +24,9 @@ func newTestRouter(t *testing.T) http.Handler {
 		GitHubURL:    "https://github.com/NGxID18",
 	}
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
-	tel := telemetry.NewCollector("test-node", false)
-	content := store.NewSeedContentStore()
-	limiter := store.NewMemoryRateLimiter(100, time.Minute)
+	projects := store.NewSeedContentStore()
 
-	h, err := New(cfg, logger, tel, content, content, limiter, web.StaticFS)
+	h, err := New(cfg, logger, projects, web.StaticFS)
 	if err != nil {
 		t.Fatalf("handler.New failed: %v", err)
 	}
@@ -48,8 +44,6 @@ func TestPublicRoutesAndSecurityHeaders(t *testing.T) {
 		{"/", http.StatusOK, "Fitznigel Diamond"},
 		{"/projects/btrfs-manager", http.StatusOK, "BTRFS Manager for Cockpit"},
 		{"/projects/missing", http.StatusNotFound, "404"},
-		{"/writeups/rootless-podman-cockpit-pod", http.StatusOK, "PostgreSQL 18"},
-		{"/api/telemetry", http.StatusOK, "Memory:"},
 		{"/healthz", http.StatusOK, `"status":"ok"`},
 		{"/readyz", http.StatusOK, `"status":"ready"`},
 	}
@@ -65,28 +59,15 @@ func TestPublicRoutesAndSecurityHeaders(t *testing.T) {
 		if rec.Header().Get("X-Frame-Options") != "DENY" {
 			t.Errorf("GET %s missing X-Frame-Options=DENY", tc.path)
 		}
+		if rec.Header().Get("X-Content-Type-Options") != "nosniff" {
+			t.Errorf("GET %s missing X-Content-Type-Options=nosniff", tc.path)
+		}
+		if rec.Header().Get("Content-Security-Policy") == "" {
+			t.Errorf("GET %s missing Content-Security-Policy", tc.path)
+		}
 		if !strings.Contains(rec.Body.String(), tc.want) {
 			t.Errorf("GET %s body missing %q", tc.path, tc.want)
 		}
-	}
-}
-
-func TestCLIEscapesXSS(t *testing.T) {
-	router := newTestRouter(t)
-
-	req := httptest.NewRequest(http.MethodGet, `/api/cli?cmd=%3Cscript%3Ealert(1)%3C%2Fscript%3E`, nil)
-	rec := httptest.NewRecorder()
-	router.ServeHTTP(rec, req)
-
-	if rec.Code != http.StatusOK {
-		t.Fatalf("status = %d, want 200", rec.Code)
-	}
-	body := rec.Body.String()
-	if strings.Contains(body, "<script>alert(1)</script>") {
-		t.Fatalf("unescaped script tag returned in CLI output: %s", body)
-	}
-	if !strings.Contains(body, "&lt;script&gt;alert(1)&lt;/script&gt;") {
-		t.Fatalf("expected HTML-escaped output, got: %s", body)
 	}
 }
 

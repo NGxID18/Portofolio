@@ -57,9 +57,4 @@ func TestSeedContentStore(t *testing.T) {
 	if _, err := s.GetProjectBySlug(ctx, "does-not-exist"); !errors.Is(err, ErrNotFound) {
 		t.Fatalf("expected ErrNotFound, got %v", err)
 	}
-
-	writeups, err := s.ListWriteups(ctx)
-	if err != nil || len(writeups) == 0 {
-		t.Fatalf("expected seeded writeups, got len=%d err=%v", len(writeups), err)
-	}
 }

@@ -1,17 +1,3 @@
-const KNOWN_COMMANDS = [
-  "help",
-  "fastfetch",
-  "neofetch",
-  "whoami",
-  "uname -a",
-  "uptime",
-  "projects",
-  "writeups",
-  "skills",
-  "contact",
-  "clear",
-];
-
 function showToast(message: string, duration = 2600): void {
   const container = document.getElementById("toast-container");
   if (!container) return;
@@ -99,10 +85,10 @@ function setupCopyButtons(): void {
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard
         .writeText(text)
-        .then(() => showToast(`Copied to clipboard: ${text}`))
+        .then(() => showToast(`Copied: ${text}`))
         .catch(() => {
           if (fallbackCopy(text)) {
-            showToast(`Copied to clipboard: ${text}`);
+            showToast(`Copied: ${text}`);
           } else {
             showToast("Clipboard permission denied");
           }
@@ -111,22 +97,10 @@ function setupCopyButtons(): void {
     }
 
     if (fallbackCopy(text)) {
-      showToast(`Copied to clipboard: ${text}`);
+      showToast(`Copied: ${text}`);
     } else {
       showToast("Copy unavailable in this browser context");
     }
-  });
-}
-
-function syncMemoryBars(): void {
-  const bars = document.querySelectorAll<HTMLElement>("[data-mem-bar]");
-  bars.forEach((bar) => {
-    const raw = bar.getAttribute("data-percent");
-    if (!raw) return;
-    const parsed = Number.parseInt(raw, 10);
-    if (Number.isNaN(parsed)) return;
-    const clamped = Math.min(Math.max(parsed, 0), 100);
-    bar.style.width = `${clamped}%`;
   });
 }
 
@@ -155,103 +129,8 @@ function setupScrollReveal(): void {
   targets.forEach((target) => observer.observe(target));
 }
 
-function setupTerminalCLI(): void {
-  const form = document.getElementById("cli-form") as HTMLFormElement | null;
-  const input = document.getElementById("terminal-input") as HTMLInputElement | null;
-  const output = document.getElementById("terminal-cli-output");
-  if (!form || !input || !output) return;
-
-  const history: string[] = [];
-  let historyIdx = -1;
-
-  const clearOutput = () => {
-    const notice = document.createElement("div");
-    notice.className = "text-slate-500 italic";
-    notice.textContent = "Terminal buffer cleared. Type 'help' to list commands.";
-    output.replaceChildren(notice);
-    input.value = "";
-  };
-
-  form.addEventListener("htmx:beforeRequest", (evt: Event) => {
-    const cmd = input.value.trim();
-    if (!cmd) {
-      evt.preventDefault();
-      return;
-    }
-    if (cmd.toLowerCase() === "clear") {
-      evt.preventDefault();
-      clearOutput();
-      return;
-    }
-    if (history[history.length - 1] !== cmd) {
-      history.push(cmd);
-    }
-    historyIdx = history.length;
-  });
-
-  form.addEventListener("htmx:afterRequest", () => {
-    input.value = "";
-    output.scrollTop = output.scrollHeight;
-  });
-
-  form.addEventListener("htmx:responseError", () => {
-    const row = document.createElement("div");
-    row.className = "text-rose-400 text-xs font-mono";
-    row.textContent = "Failed to communicate with host daemon (or rate limit exceeded).";
-    output.appendChild(row);
-    output.scrollTop = output.scrollHeight;
-  });
-
-  input.addEventListener("keydown", (evt) => {
-    if (evt.key === "ArrowUp") {
-      if (history.length === 0) return;
-      evt.preventDefault();
-      historyIdx = Math.max(0, historyIdx - 1);
-      input.value = history[historyIdx] ?? "";
-    } else if (evt.key === "ArrowDown") {
-      if (history.length === 0) return;
-      evt.preventDefault();
-      historyIdx = Math.min(history.length, historyIdx + 1);
-      input.value = historyIdx === history.length ? "" : (history[historyIdx] ?? "");
-    } else if (evt.key === "Tab") {
-      const partial = input.value.trim().toLowerCase();
-      if (!partial) return;
-      const match = KNOWN_COMMANDS.find((c) => c.startsWith(partial));
-      if (match) {
-        evt.preventDefault();
-        input.value = match;
-      }
-    }
-  });
-
-  document.querySelectorAll<HTMLButtonElement>("[data-cli-cmd]").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const cmd = chip.getAttribute("data-cli-cmd");
-      if (!cmd) return;
-      if (cmd === "clear") {
-        clearOutput();
-        input.focus();
-        return;
-      }
-      input.value = cmd;
-      form.requestSubmit();
-      input.focus();
-    });
-  });
-
-  output.addEventListener("click", () => {
-    const selection = window.getSelection();
-    if (!selection || selection.toString().length === 0) {
-      input.focus();
-    }
-  });
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   setupMobileNav();
   setupCopyButtons();
-  syncMemoryBars();
   setupScrollReveal();
-  setupTerminalCLI();
-  document.body.addEventListener("htmx:afterSwap", syncMemoryBars);
 });

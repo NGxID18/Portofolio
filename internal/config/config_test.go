@@ -7,7 +7,6 @@ func TestLoadDefaults(t *testing.T) {
 	t.Setenv("HOST", "")
 	t.Setenv("APP_ENV", "")
 	t.Setenv("COOKIE_SECURE", "")
-	t.Setenv("TELEMETRY_FULL_KERNEL", "")
 
 	cfg, err := Load()
 	if err != nil {
@@ -19,9 +18,6 @@ func TestLoadDefaults(t *testing.T) {
 	if cfg.CookieSecure {
 		t.Fatalf("CookieSecure = true in development, want false")
 	}
-	if cfg.TelemetryFullKernel {
-		t.Fatalf("TelemetryFullKernel = true, want false")
-	}
 	if cfg.ContactEmail == "" || cfg.GitHubURL == "" {
 		t.Fatalf("expected non-empty default contact details")
 	}
@@ -31,7 +27,6 @@ func TestLoadOverridesAndValidation(t *testing.T) {
 	t.Setenv("HOST", "127.0.0.1")
 	t.Setenv("PORT", ":9090")
 	t.Setenv("APP_ENV", "production")
-	t.Setenv("TELEMETRY_FULL_KERNEL", "true")
 
 	cfg, err := Load()
 	if err != nil {
@@ -42,9 +37,6 @@ func TestLoadOverridesAndValidation(t *testing.T) {
 	}
 	if !cfg.CookieSecure {
 		t.Fatalf("CookieSecure = false in production, want true")
-	}
-	if !cfg.TelemetryFullKernel {
-		t.Fatalf("TelemetryFullKernel = false, want true")
 	}
 
 	t.Setenv("PORT", "99999")

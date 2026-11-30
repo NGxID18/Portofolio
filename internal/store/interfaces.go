@@ -6,17 +6,17 @@ import (
 	"time"
 )
 
-// ErrNotFound is returned when a requested project or write-up does not exist.
+// ErrNotFound is returned when a requested project does not exist.
 var ErrNotFound = errors.New("record not found")
 
-// ProjectHighlight captures a focused engineering capability inside a project.
+// ProjectHighlight captures a focused capability inside a project.
 type ProjectHighlight struct {
 	Index       string
 	Title       string
 	Description string
 }
 
-// Project represents a portfolio engineering project.
+// Project represents a portfolio GitHub project.
 type Project struct {
 	Slug         string
 	Title        string
@@ -31,35 +31,10 @@ type Project struct {
 	Status       string
 }
 
-// WriteupSection represents a structured section inside a technical write-up.
-type WriteupSection struct {
-	Heading string
-	Body    string
-	Code    string
-}
-
-// Writeup represents a technical article or homelab engineering note.
-type Writeup struct {
-	Slug        string
-	Title       string
-	Summary     string
-	Category    string
-	ReadTime    string
-	PublishedAt string
-	Tags        []string
-	Sections    []WriteupSection
-}
-
 // ProjectStore reads portfolio projects (backed by seed data now, PostgreSQL 18 sqlc in Phase 4).
 type ProjectStore interface {
 	ListProjects(ctx context.Context) ([]Project, error)
 	GetProjectBySlug(ctx context.Context, slug string) (Project, error)
-}
-
-// WriteupStore reads technical write-ups (backed by seed data now, PostgreSQL 18 sqlc in Phase 4).
-type WriteupStore interface {
-	ListWriteups(ctx context.Context) ([]Writeup, error)
-	GetWriteupBySlug(ctx context.Context, slug string) (Writeup, error)
 }
 
 // Cache abstracts TTL key-value storage (in-memory default, optional Valkey 8 / Redis).

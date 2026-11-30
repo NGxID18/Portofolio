@@ -113,88 +113,45 @@ func (r *MemoryRateLimiter) Allow(_ context.Context, key string) (bool, error) {
 	return true, nil
 }
 
-// SeedContentStore provides initial portfolio projects and write-ups until PostgreSQL 18 CMS is wired.
+// SeedContentStore provides initial GitHub projects until PostgreSQL 18 persistence is wired.
 type SeedContentStore struct {
 	projects []Project
-	writeups []Writeup
 }
 
-// NewSeedContentStore returns default seeded projects and write-ups for @ngxid18.
+// NewSeedContentStore returns seeded GitHub projects for @ngxid18.
 func NewSeedContentStore() *SeedContentStore {
 	return &SeedContentStore{
 		projects: []Project{
 			{
 				Slug:         "btrfs-manager",
 				Title:        "BTRFS Manager for Cockpit",
-				Tagline:      "Native browser-based Btrfs filesystem orchestration via Cockpit's spawn API.",
-				Summary:      "Zero-NPM Cockpit extension delivering enterprise Btrfs pool creation, subvolume CoW lifecycle, Snapper rollback workflows, and non-blocking scrub/balance monitoring directly inside Cockpit.",
-				Architecture: "Built with Vanilla JS and PatternFly styling communicating directly with Linux CLI utilities (btrfs-progs, snapper, wipefs) through Cockpit's native spawn API—zero external background daemons.",
+				Tagline:      "Native browser-based Btrfs filesystem management via Cockpit.",
+				Summary:      "Cockpit plugin for Btrfs storage pools, subvolume CoW lifecycle, Snapper snapshots, and scrub/balance maintenance.",
+				Architecture: "Built with Vanilla JS and PatternFly styling invoking Linux CLI utilities (btrfs-progs, snapper, wipefs) through Cockpit's native spawn API with zero external daemons.",
 				RepoURL:      "https://github.com/NGxID18/btrfs-manager",
-				Stack:        []string{"Linux Kernel", "Btrfs CoW", "Cockpit API", "Snapper", "Vanilla JS (Zero-NPM)"},
+				Stack:        []string{"Linux", "Btrfs CoW", "Cockpit API", "Snapper", "Vanilla JS"},
 				Featured:     true,
 				Status:       "Active",
 				Highlights: []ProjectHighlight{
-					{Index: "01", Title: "Storage & RAID Orchestration", Description: "Formats raw block devices into Single, DUP, and RAID 0/1/10 profiles with automated unmount teardown and wipefs signature cleanup."},
-					{Index: "02", Title: "Subvolumes & CoW Snapshots", Description: "Subvolume lifecycle management with Copy-on-Write toggles, read-only locks, and Snapper snapshot rollbacks."},
-					{Index: "03", Title: "Hardware Diagnostics & Telemetry", Description: "Real-time disk I/O and checksum corruption tracking via btrfs device stats with missing-device recovery workflows."},
-					{Index: "04", Title: "Maintenance Operations", Description: "Non-blocking balance and scrub operations with live progress indicators and transparent compression discovery (zstd, lzo)."},
+					{Index: "01", Title: "Storage & RAID Profiles", Description: "Formats block devices into Single, DUP, and RAID 0/1/10 profiles with clean unmount teardown and wipefs cleanup."},
+					{Index: "02", Title: "Subvolumes & Snapshots", Description: "Subvolume management with Copy-on-Write toggles, read-only locks, and Snapper snapshot rollbacks."},
+					{Index: "03", Title: "Device Diagnostics", Description: "Disk I/O and checksum error tracking via btrfs device stats with missing-device recovery workflows."},
+					{Index: "04", Title: "Pool Maintenance", Description: "Non-blocking scrub and balance operations with compression inspection (zstd, lzo)."},
 				},
 			},
 			{
 				Slug:         "ngxid18-portofolio",
-				Title:        "Rootless Go Portfolio Platform",
-				Tagline:      "Single-binary Go + templ + HTMX web platform packaged in distroless OCI containers.",
-				Summary:      "Security-first portfolio and write-up engine engineered for low-footprint rootless Podman deployments behind HTTPS reverse proxies with zero runtime Node.js dependencies.",
-				Architecture: "Go 1.24+ chi router with //go:embed static assets, compile-time templ components, cgroups v2 telemetry reader, and interface-driven storage ready for PostgreSQL 18 and optional Valkey 8.",
+				Title:        "NGxID18 Portfolio",
+				Tagline:      "Minimalist Go + templ web application packaged as a distroless OCI image.",
+				Summary:      "Static-binary Go web server with embedded Tailwind CSS v4 and strict TypeScript, built via GitHub Actions for Podman.",
+				Architecture: "Go 1.26 chi router with //go:embed assets, compile-time templ views, strict CSP and HTTP timeouts, running as nonroot in distroless.",
 				RepoURL:      "https://github.com/NGxID18/Portofolio",
-				Stack:        []string{"Go 1.24+", "templ", "HTMX", "Tailwind v4", "Podman / Distroless"},
+				Stack:        []string{"Go", "templ", "Tailwind v4", "TypeScript", "Podman"},
 				Featured:     false,
-				Status:       "In Progress",
+				Status:       "Active",
 				Highlights: []ProjectHighlight{
-					{Index: "01", Title: "Zero-Shell Distroless Runtime", Description: "Multi-stage Containerfile outputs a static CGO_ENABLED=0 binary running as nonroot in ~15 MB."},
-					{Index: "02", Title: "Strict XSS & Header Hardening", Description: "Compile-time templ auto-escaping, strict CSP, server timeouts, MaxBytesReader, and zero raw HTML string formatting."},
-				},
-			},
-		},
-		writeups: []Writeup{
-			{
-				Slug:        "rootless-podman-cockpit-pod",
-				Title:       "Running PostgreSQL 18 + Go Apps Inside One Rootless Pod",
-				Summary:     "Why binding database containers to Pod-local 127.0.0.1 inside cockpit-podman eliminates host port exposure and simplifies reverse-proxy TLS.",
-				Category:    "Containers & Infra",
-				ReadTime:    "4 min read",
-				PublishedAt: "2026-11-29",
-				Tags:        []string{"Podman", "PostgreSQL 18", "cockpit-podman", "Distroless"},
-				Sections: []WriteupSection{
-					{
-						Heading: "Why a Single Rootless Pod?",
-						Body:    "All containers inside a Podman Pod share the same network namespace. The Go application connects to PostgreSQL 18 and optional Valkey over 127.0.0.1 while only port 8080 is bound to host loopback for Caddy or Nginx.",
-					},
-					{
-						Heading: "PostgreSQL 18 Volume Mount Breaking Change",
-						Body:    "Starting with PostgreSQL 18, PGDATA moved to /var/lib/postgresql/18/docker. Always mount persistent volumes to /var/lib/postgresql rather than legacy /var/lib/postgresql/data paths.",
-						Code:    "volumes:\n  - pgdata_18:/var/lib/postgresql",
-					},
-				},
-			},
-			{
-				Slug:        "btrfs-cow-snapshots-homelab",
-				Title:       "Designing Resilient Btrfs Subvolumes for LXC & VM Storage",
-				Summary:     "Practical subvolume layout separating OS roots, container layers, and database volumes with nodatacow rules and Snapper timelines.",
-				Category:    "Storage & Linux",
-				ReadTime:    "5 min read",
-				PublishedAt: "2026-11-20",
-				Tags:        []string{"Btrfs", "Snapper", "Linux", "Storage"},
-				Sections: []WriteupSection{
-					{
-						Heading: "Separate Volatile Data from Snapshot Roots",
-						Body:    "Keeping /var/log and database data directories on dedicated subvolumes prevents rollback operations from discarding critical telemetry or corrupting write-heavy workloads.",
-					},
-					{
-						Heading: "Verify Scrub & Device Stats Regularly",
-						Body:    "Checksum verification only protects you if scrubs run on schedule and hardware errors are surfaced early before silent bit-rot spreads across mirrors.",
-						Code:    "btrfs scrub start -B /mnt/pool && btrfs device stats /mnt/pool",
-					},
+					{Index: "01", Title: "Distroless Non-Root", Description: "Multi-stage Containerfile compiles a static CGO_ENABLED=0 binary into a ~10 MB image without shell or package manager."},
+					{Index: "02", Title: "Hardened HTTP Server", Description: "Compile-time auto-escaped templ output, strict CSP headers, server timeouts, and zero directory listing."},
 				},
 			},
 		},
@@ -214,19 +171,4 @@ func (s *SeedContentStore) GetProjectBySlug(_ context.Context, slug string) (Pro
 		}
 	}
 	return Project{}, ErrNotFound
-}
-
-func (s *SeedContentStore) ListWriteups(_ context.Context) ([]Writeup, error) {
-	out := make([]Writeup, len(s.writeups))
-	copy(out, s.writeups)
-	return out, nil
-}
-
-func (s *SeedContentStore) GetWriteupBySlug(_ context.Context, slug string) (Writeup, error) {
-	for _, w := range s.writeups {
-		if w.Slug == slug {
-			return w, nil
-		}
-	}
-	return Writeup{}, ErrNotFound
 }

@@ -1,14 +1,13 @@
 # `@ngxid18` Portfolio
 
-Portfolio & infrastructure showcase for **Fitznigel Diamond Daniel Ginting (`@ngxid18`)**, built with **Go**, **`templ`**, **HTMX**, **TypeScript**, and **Tailwind CSS v4** — zero runtime Node.js, embedded into a single static binary, and packaged as a minimal `distroless:nonroot` OCI image.
+Minimalist portfolio for **Fitznigel Diamond Daniel Ginting (`@ngxid18`)**, featuring bio, GitHub projects, and contact info — built with **Go**, **`templ`**, **TypeScript**, and **Tailwind CSS v4**, embedded into a single static binary and packaged as a `distroless:nonroot` OCI image.
 
 ## Tech Stack
 
-- **Backend**: Go 1.24+ (`chi/v5`, `log/slog`, `//go:embed`)
-- **HTML & Partials**: `templ` + HTMX (vendored locally)
+- **Backend**: Go 1.26+ (`chi/v5`, `log/slog`, `//go:embed`)
+- **HTML**: `templ` (compile-time auto-escaped)
 - **Styling & Scripts**: Tailwind CSS v4 standalone CLI + strict TypeScript (`esbuild`)
-- **Telemetry**: cgroups v2 memory limits with `/proc` fallback and default kernel patch masking
-- **Container & CI/CD**: Multi-stage `Containerfile` → `gcr.io/distroless/static-debian12:nonroot`, built and published to `ghcr.io/ngxid18/portofolio` via GitHub Actions
+- **Container & CI/CD**: Multi-stage `Containerfile` → `gcr.io/distroless/static-debian12:nonroot`, published to `ghcr.io/ngxid18/portofolio` via GitHub Actions
 
 ## Local Development
 

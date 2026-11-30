@@ -19,10 +19,9 @@ templ Layout(meta PageMeta) {
 			<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 			<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet"/>
 			<link rel="stylesheet" href="/static/css/output.css"/>
-			<script src="/static/js/htmx.min.js" defer></script>
 			<script src="/static/js/app.js" defer></script>
 		</head>
-		<body class="bg-[#060713] text-[#e2e8f0] font-mono antialiased selection:bg-[#f5b847]/35 selection:text-[#fcd67c] min-h-screen relative overflow-x-clip blueprint-grid">
+		<body class="bg-[#060713] text-[#e2e8f0] font-mono antialiased selection:bg-[#f5b847]/35 selection:text-[#fcd67c] min-h-screen relative overflow-x-clip blueprint-grid flex flex-col">
 			<!-- GPU-friendly Ambient Glows -->
 			<div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
 				<div class="ambient-glow-blue absolute -top-44 -right-24 w-[42rem] h-[42rem] rounded-full"></div>
@@ -35,28 +34,18 @@ templ Layout(meta PageMeta) {
 
 			<!-- Sticky Header -->
 			<header class="sticky top-0 z-40 backdrop-blur-xl bg-[#060713]/85 border-b border-[#7c69d8]/20">
-				<div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+				<div class="w-full max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
 					<a href="/" class="flex items-center gap-1.5 font-bold text-base sm:text-lg text-[#f5b847] hover:text-[#fcd67c] transition-colors shrink-0">
 						<span class="text-[#7c69d8]/75">~/</span>ngxid18<span class="animate-pulse text-[#f5b847]" aria-hidden="true">_</span>
 					</a>
 
 					<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 text-xs text-slate-400">
 						<a href="/#about" class="px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors">About</a>
-						<a href="/#system" class="px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors">Telemetry</a>
 						<a href="/#projects" class="px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors">Projects</a>
-						<a href="/#writeups" class="px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors">Write-ups</a>
-						<a href="/#competency" class="px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors">Skills</a>
 						<a href="/#contact" class="px-3 py-1.5 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04] transition-colors">Contact</a>
 					</nav>
 
-					<div class="flex items-center gap-2.5">
-						<div class="hidden xl:flex items-center gap-2 text-[11px] font-mono text-slate-400 border border-[#7c69d8]/25 px-3 py-1 rounded-full bg-white/[0.02]">
-							<span class="w-1.5 h-1.5 rounded-full bg-[#f5b847]" aria-hidden="true"></span>
-							<span class="text-slate-300 truncate max-w-[11rem]">{ meta.OSLabel }</span>
-							<span class="text-white/15" aria-hidden="true">|</span>
-							<span class="text-[#c4b5fd]">{ meta.Arch }</span>
-						</div>
-
+					<div class="flex items-center gap-2">
 						<a
 							href={ templ.SafeURL(meta.GitHubURL) }
 							target="_blank"
@@ -88,25 +77,17 @@ templ Layout(meta PageMeta) {
 				<!-- Mobile Navigation Drawer -->
 				<nav id="mobile-nav-menu" aria-label="Mobile Navigation" class="hidden md:hidden border-t border-[#7c69d8]/15 bg-[#060713]/95 px-4 py-3 space-y-1 text-xs text-slate-300">
 					<a href="/#about" class="block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]">About</a>
-					<a href="/#system" class="block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]">Telemetry &amp; CLI</a>
 					<a href="/#projects" class="block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]">Projects</a>
-					<a href="/#writeups" class="block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]">Write-ups</a>
-					<a href="/#competency" class="block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]">Technical Skills</a>
-					<a href="/#contact" class="block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]">Contact &amp; CV</a>
+					<a href="/#contact" class="block px-3 py-2 rounded-md hover:text-[#fcd67c] hover:bg-white/[0.04]">Contact</a>
 				</nav>
 			</header>
 
-			<main class="relative z-10 w-full py-10 sm:py-14 space-y-20 sm:space-y-28">
+			<main class="relative z-10 flex-1 w-full py-14 sm:py-20 space-y-20 sm:space-y-24">
 				{ children... }
 			</main>
 
-			<footer class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 pt-6 border-t border-[#7c69d8]/15 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
-				<div>
-					&copy; 2026 Fitznigel Diamond Daniel Ginting (<span class="text-[#c4b5fd]">{ "@ngxid18" }</span>)
-				</div>
-				<div class="text-center sm:text-right text-[11px] sm:text-xs">
-					Go 1.24+ &bull; templ &bull; HTMX &bull; Tailwind v4 &bull; Distroless OCI
-				</div>
+			<footer class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 border-t border-[#7c69d8]/15 flex items-center justify-between text-xs text-slate-500">
+				<span>&copy; 2026 Fitznigel Diamond Daniel Ginting (<span class="text-[#c4b5fd]">{ "@ngxid18" }</span>)</span>
 			</footer>
 		</body>
 	</html>

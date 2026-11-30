@@ -9,12 +9,16 @@ package components
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import (
-	"github.com/NGxID18/Portofolio/internal/store"
-	"github.com/NGxID18/Portofolio/internal/telemetry"
-)
+import "github.com/NGxID18/Portofolio/internal/store"
 
-func HomePage(meta PageMeta, snap telemetry.Snapshot, projects []store.Project, writeups []store.Writeup) templ.Component {
+func contactGridClass(hasCV bool) string {
+	if hasCV {
+		return "grid grid-cols-1 sm:grid-cols-3 gap-5"
+	}
+	return "grid grid-cols-1 sm:grid-cols-2 gap-5"
+}
+
+func HomePage(meta PageMeta, projects []store.Project) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -43,492 +47,354 @@ func HomePage(meta PageMeta, snap telemetry.Snapshot, projects []store.Project, 
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<!-- Hero / About Section --> <section id=\"about\" class=\"w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-init\"><div class=\"grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center\"><!-- Left Column: Bio & Primary CTAs --><div class=\"lg:col-span-7 space-y-6 sm:space-y-8\"><div class=\"space-y-3 sm:space-y-4\"><div class=\"inline-flex items-center gap-2 px-3 py-1 bg-[#1a1736]/80 border border-[#7c69d8]/30 rounded-full text-xs text-[#c4b5fd]\"><span class=\"w-1.5 h-1.5 rounded-full bg-[#f5b847] animate-pulse\" aria-hidden=\"true\"></span> <span>Available for Infrastructure &amp; Systems Engineering</span></div><h1 class=\"text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-[#dcd6fa] to-[#fcd67c] leading-[1.12]\">Fitznigel Diamond<br>Daniel Ginting</h1><p class=\"text-base sm:text-lg text-[#f5b847] font-semibold flex flex-wrap items-center gap-2\"><span class=\"text-white font-bold\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"w-full max-w-4xl mx-auto px-4 sm:px-6 space-y-20 sm:space-y-24\"><!-- Section 1: Minimalist Bio --><section id=\"about\" class=\"space-y-6 reveal-init\"><div class=\"space-y-3\"><h1 class=\"text-3xl sm:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-[#dcd6fa] to-[#fcd67c] leading-[1.15]\">Fitznigel Diamond Daniel Ginting</h1><p class=\"text-sm sm:text-base text-[#f5b847] font-semibold flex flex-wrap items-center gap-2\"><span class=\"text-white font-bold\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var3 string
 			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs("@ngxid18")
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 26, Col: 54}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 22, Col: 53}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</span> <span class=\"text-slate-400 font-normal\">&bull; SysAdmin &amp; Infrastructure Engineer</span></p></div><p class=\"text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-2xl\">Managing bare-metal and virtualized infrastructure across <strong class=\"text-white font-semibold\">Linux &amp; Windows environments</strong>. Focused on <strong class=\"text-[#fcd67c] font-semibold\">Btrfs CoW storage</strong>, rootless containers (<strong class=\"text-[#c4b5fd]\">Podman, LXC &amp; Docker</strong>), hypervisors (<strong class=\"text-white font-semibold\">Hyper-V &amp; Proxmox</strong>), and segmented network security.</p><div class=\"space-y-2.5 pt-1\"><div class=\"text-[11px] font-mono text-slate-400 uppercase tracking-wider flex items-center gap-1.5\"><span class=\"text-[#f5b847]\" aria-hidden=\"true\">&gt;_</span> Core Stack &amp; Focus</div><div class=\"flex flex-wrap items-center gap-2 text-xs\"><span class=\"px-3 py-1 rounded-lg bg-[#131738]/85 border border-[#7c69d8]/30 text-[#c4b5fd]\">Arch &amp; Debian Linux</span> <span class=\"px-3 py-1 rounded-lg bg-[#131738]/85 border border-[#f5b847]/40 text-[#fcd67c]\">Btrfs CoW Storage</span> <span class=\"px-3 py-1 rounded-lg bg-[#131738]/85 border border-[#7c69d8]/30 text-slate-300\">Podman / LXC / Docker</span> <span class=\"px-3 py-1 rounded-lg bg-[#131738]/85 border border-[#7c69d8]/30 text-slate-300\">Go + PostgreSQL 18</span> <span class=\"px-3 py-1 rounded-lg bg-[#131738]/85 border border-[#7c69d8]/30 text-slate-300\">nftables &amp; VLAN</span></div></div><div class=\"flex flex-wrap items-center gap-3.5 pt-2\"><a href=\"#projects\" class=\"px-6 py-3 bg-gradient-to-r from-[#f5b847] via-[#fcd67c] to-[#df8f28] hover:from-[#fcd67c] hover:to-[#f5b847] text-[#060713] font-bold text-xs sm:text-sm rounded-full shadow-[0_0_20px_rgba(245,184,71,0.35)] hover:shadow-[0_0_28px_rgba(245,184,71,0.55)] transition-all flex items-center gap-2 active:scale-95\"><span>Explore Projects</span> <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M14 5l7 7m0 0l-7 7m7-7H3\"></path></svg></a> <a href=\"#system\" class=\"px-5 py-3 bg-[#131633]/80 hover:bg-[#1d224d] text-[#c4b5fd] border border-[#7c69d8]/35 hover:border-[#f5b847]/50 text-xs sm:text-sm rounded-full transition-all flex items-center gap-2 active:scale-95\"><span>&gt;_ Sandbox Shell</span> <span class=\"w-1.5 h-1.5 rounded-full bg-[#f5b847]\" aria-hidden=\"true\"></span></a> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</span> <span class=\"text-slate-400 font-normal\">&bull; SysAdmin &amp; Infrastructure Engineer</span></p></div><p class=\"text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-2xl\">SysAdmin and infrastructure engineer working across Linux &amp; Windows environments, Btrfs storage, rootless containers, and segmented network security.</p><div class=\"flex flex-wrap items-center gap-3 pt-1\"><a href=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var4 string
+			templ_7745c5c3_Var4, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(meta.GitHubURL)).ResolveURL(ctx)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 33, Col: 42}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"px-5 py-2.5 bg-gradient-to-r from-[#f5b847] via-[#fcd67c] to-[#df8f28] hover:from-[#fcd67c] hover:to-[#f5b847] text-[#060713] font-bold text-xs sm:text-sm rounded-full shadow-[0_0_20px_rgba(245,184,71,0.3)] hover:shadow-[0_0_26px_rgba(245,184,71,0.5)] transition-all\">GitHub ↗</a> <a href=\"#contact\" class=\"px-5 py-2.5 bg-[#131633]/80 hover:bg-[#1d224d] text-[#c4b5fd] border border-[#7c69d8]/35 hover:border-[#f5b847]/50 text-xs sm:text-sm rounded-full transition-colors\">Contact</a> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if meta.CVURL != "" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<a href=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<a href=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var4 string
-				templ_7745c5c3_Var4, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(meta.CVURL)).ResolveURL(ctx)
+				var templ_7745c5c3_Var5 string
+				templ_7745c5c3_Var5, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(meta.CVURL)).ResolveURL(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 67, Col: 40}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 48, Col: 39}
 				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"px-5 py-3 bg-[#131633]/60 hover:bg-[#1d224d] text-[#fcd67c] border border-[#f5b847]/35 hover:border-[#f5b847]/70 text-xs sm:text-sm rounded-full transition-all flex items-center gap-2\"><span>Download CV</span> <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z\"></path></svg></a>")
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"px-5 py-2.5 bg-[#131633]/60 hover:bg-[#1d224d] text-[#fcd67c] border border-[#f5b847]/35 hover:border-[#f5b847]/70 text-xs sm:text-sm rounded-full transition-colors\">Download CV ↗</a>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div></div><!-- Right Column: Blueprint Runtime HUD Card --><div class=\"lg:col-span-5 reveal-init\"><div class=\"hud-card rounded-2xl overflow-hidden shadow-2xl\"><div class=\"px-5 py-3 bg-[#080918]/90 border-b border-[#7c69d8]/20 flex items-center justify-between text-xs\"><div class=\"flex items-center gap-2\"><span class=\"w-2.5 h-2.5 rounded-full bg-rose-500/80\" aria-hidden=\"true\"></span> <span class=\"w-2.5 h-2.5 rounded-full bg-[#f5b847]/80\" aria-hidden=\"true\"></span> <span class=\"w-2.5 h-2.5 rounded-full bg-violet-500/80\" aria-hidden=\"true\"></span> <span class=\"ml-1.5 text-slate-400\">node://ngxid18-runtime</span></div><span class=\"text-[#fcd67c] text-[11px] px-2 py-0.5 rounded bg-[#f5b847]/10 border border-[#f5b847]/30\">ONLINE</span></div><div class=\"p-5 sm:p-6 space-y-4 text-xs font-mono\"><div class=\"grid grid-cols-2 gap-3\"><div class=\"p-3 rounded-xl bg-white/[0.02] border border-[#7c69d8]/20\"><div class=\"text-slate-500 text-[11px]\">RUNTIME</div><div class=\"text-white font-bold mt-0.5\">Go 1.24+ / templ</div></div><div class=\"p-3 rounded-xl bg-white/[0.02] border border-[#7c69d8]/20\"><div class=\"text-slate-500 text-[11px]\">CONTAINER</div><div class=\"text-[#fcd67c] font-bold mt-0.5\">Distroless Non-Root</div></div><div class=\"p-3 rounded-xl bg-white/[0.02] border border-[#7c69d8]/20\"><div class=\"text-slate-500 text-[11px]\">ARCH / KERNEL</div><div class=\"text-[#c4b5fd] font-bold mt-0.5\">")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			var templ_7745c5c3_Var5 string
-			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(snap.Architecture)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 106, Col: 73}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, " / ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</div></section><!-- Section 2: GitHub Projects --><section id=\"projects\" class=\"space-y-6 reveal-init\"><div class=\"flex items-baseline justify-between gap-4\"><h2 class=\"text-xl sm:text-2xl font-bold text-white\"><span class=\"text-[#f5b847]\">[ 01 ]</span> GitHub Projects</h2><a href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var6 string
-			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(snap.Kernel)
+			templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(meta.GitHubURL + "?tab=repositories")).ResolveURL(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 106, Col: 91}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 66, Col: 64}
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</div></div><div class=\"p-3 rounded-xl bg-white/[0.02] border border-[#7c69d8]/20\"><div class=\"text-slate-500 text-[11px]\">MEMORY SOURCE</div><div class=\"text-slate-200 font-bold mt-0.5\">")
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var7 string
-			templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(snap.MemSource)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 110, Col: 70}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</div></div></div><div class=\"p-3.5 rounded-xl bg-[#080918]/80 border border-[#7c69d8]/20 space-y-1.5 text-[11px]\"><div class=\"text-[#f5b847] font-semibold\">Security Posture</div><div class=\"text-slate-400\">&bull; Compile-time auto-escaped HTML (Zero innerHTML)</div><div class=\"text-slate-400\">&bull; Strict CSP, HTTP Timeouts &amp; Kernel Patch Masking</div><div class=\"text-slate-400\">&bull; Rootless Pod Architecture (No Exposed DB Ports)</div></div></div></div></div></div></section><div class=\"w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 sm:space-y-28\"><!-- Section 01: Live Telemetry & Interactive CLI --><section id=\"system\" class=\"space-y-6 reveal-init\"><div class=\"flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2\"><div><h2 class=\"text-2xl sm:text-3xl font-bold text-white flex items-center gap-2\"><span class=\"text-[#f5b847]\">[ 01 ]</span> Host Telemetry &amp; CLI</h2><p class=\"text-xs sm:text-sm text-slate-400 mt-1\">Container-aware cgroups v2 &amp; /proc metrics with a rate-limited, XSS-safe HTMX shell.</p></div><button type=\"button\" hx-get=\"/api/telemetry\" hx-target=\"#sysinfo-content\" hx-swap=\"innerHTML\" hx-indicator=\"#telemetry-spinner\" class=\"self-start sm:self-auto px-4 py-2 bg-[#17193b]/80 hover:bg-[#23275c] border border-[#7c69d8]/35 hover:border-[#f5b847]/60 text-xs text-[#f5b847] rounded-full transition-colors flex items-center gap-2 active:scale-95 cursor-pointer\"><svg class=\"w-3.5 h-3.5 fill-none stroke-current\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15\"></path></svg> <span>Refresh Metrics</span> <span id=\"telemetry-spinner\" class=\"htmx-indicator text-[#c4b5fd] text-[10px]\">...</span></button></div><div class=\"hud-card rounded-2xl overflow-hidden shadow-2xl\"><div class=\"px-5 py-3 bg-[#080918]/90 border-b border-[#7c69d8]/20 flex items-center justify-between\"><div class=\"flex items-center gap-2\"><span class=\"w-2.5 h-2.5 rounded-full bg-rose-500\" aria-hidden=\"true\"></span> <span class=\"w-2.5 h-2.5 rounded-full bg-[#f5b847]\" aria-hidden=\"true\"></span> <span class=\"w-2.5 h-2.5 rounded-full bg-violet-500\" aria-hidden=\"true\"></span> <span class=\"ml-2 text-xs text-slate-400\">ngxid18@portofolio:~ $ fastfetch</span></div><span class=\"text-[11px] text-[#fcd67c]/85 px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-[#7c69d8]/20\">")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			var templ_7745c5c3_Var8 string
-			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(snap.OS)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 163, Col: 129}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</span></div><div class=\"p-5 sm:p-8 space-y-6\"><div id=\"sysinfo-content\" class=\"w-full\">")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = TelemetryPanel(snap).Render(ctx, templ_7745c5c3_Buffer)
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</div><div class=\"pt-5 border-t border-[#7c69d8]/20 space-y-3.5\"><div class=\"flex flex-wrap items-center justify-between gap-2.5 text-xs\"><span class=\"text-[#c4b5fd] font-semibold\">Quick Commands:</span><div class=\"flex flex-wrap gap-1.5\"><button type=\"button\" data-cli-cmd=\"help\" class=\"px-2.5 py-1 rounded bg-[#171a38] hover:bg-[#f5b847]/15 hover:text-[#fcd67c] text-slate-400 border border-[#7c69d8]/25 transition-colors text-xs cursor-pointer\">help</button> <button type=\"button\" data-cli-cmd=\"fastfetch\" class=\"px-2.5 py-1 rounded bg-[#171a38] hover:bg-[#f5b847]/15 hover:text-[#fcd67c] text-slate-400 border border-[#7c69d8]/25 transition-colors text-xs cursor-pointer\">fastfetch</button> <button type=\"button\" data-cli-cmd=\"whoami\" class=\"px-2.5 py-1 rounded bg-[#171a38] hover:bg-[#f5b847]/15 hover:text-[#fcd67c] text-slate-400 border border-[#7c69d8]/25 transition-colors text-xs cursor-pointer\">whoami</button> <button type=\"button\" data-cli-cmd=\"uptime\" class=\"px-2.5 py-1 rounded bg-[#171a38] hover:bg-[#f5b847]/15 hover:text-[#fcd67c] text-slate-400 border border-[#7c69d8]/25 transition-colors text-xs cursor-pointer\">uptime</button> <button type=\"button\" data-cli-cmd=\"projects\" class=\"px-2.5 py-1 rounded bg-[#171a38] hover:bg-[#f5b847]/15 hover:text-[#fcd67c] text-slate-400 border border-[#7c69d8]/25 transition-colors text-xs cursor-pointer\">projects</button> <button type=\"button\" data-cli-cmd=\"writeups\" class=\"px-2.5 py-1 rounded bg-[#171a38] hover:bg-[#f5b847]/15 hover:text-[#fcd67c] text-slate-400 border border-[#7c69d8]/25 transition-colors text-xs cursor-pointer\">writeups</button> <button type=\"button\" data-cli-cmd=\"skills\" class=\"px-2.5 py-1 rounded bg-[#171a38] hover:bg-[#f5b847]/15 hover:text-[#fcd67c] text-slate-400 border border-[#7c69d8]/25 transition-colors text-xs cursor-pointer\">skills</button> <button type=\"button\" data-cli-cmd=\"clear\" class=\"px-2.5 py-1 rounded bg-[#171a38] hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 border border-[#7c69d8]/25 transition-colors text-xs cursor-pointer\">clear</button></div></div><div id=\"terminal-cli-output\" aria-live=\"polite\" class=\"max-h-56 overflow-y-auto space-y-2 text-xs font-mono text-slate-300 terminal-scroll cursor-text\"><div class=\"text-slate-500 italic\">Diagnostics shell ready. Click a quick command or type below (supports Tab autocomplete &amp; ↑/↓ history).</div></div><form id=\"cli-form\" hx-get=\"/api/cli\" hx-target=\"#terminal-cli-output\" hx-swap=\"beforeend\" class=\"flex items-center gap-2.5 bg-[#080918]/90 border border-[#7c69d8]/30 rounded-lg px-3.5 py-2 focus-within:border-[#f5b847] transition-colors\"><span class=\"text-[#f5b847] font-bold\" aria-hidden=\"true\">&gt;</span> <input id=\"terminal-input\" name=\"cmd\" type=\"text\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"Type command ('help', 'fastfetch', 'projects')...\" aria-label=\"Interactive terminal CLI command input\" class=\"w-full bg-transparent text-white text-xs font-mono focus:outline-none placeholder-slate-600\"> <button type=\"submit\" class=\"text-[11px] text-slate-400 hover:text-[#f5b847] shrink-0 cursor-pointer\">↵ Run</button></form></div></div></div></section><!-- Section 02: Engineering Projects --><section id=\"projects\" class=\"space-y-6 reveal-init\"><div class=\"space-y-2\"><div class=\"inline-flex items-center gap-2 px-3 py-1 bg-[#2d1b54]/45 border border-[#8b5cf6]/35 rounded-full text-xs text-[#c4b5fd]\"><span class=\"text-[#f5b847]\">[ 02 ]</span> Engineering Projects</div><h2 class=\"text-2xl sm:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-[#dcd6fa] to-[#fcd67c]\">Selected Systems &amp; Tooling</h2><p class=\"text-xs sm:text-sm text-slate-400 max-w-2xl\">Low-overhead infrastructure tools and hardened Go web architectures.</p></div><div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-xs text-[#c4b5fd] hover:text-[#fcd67c] transition-colors shrink-0\">View all ↗</a></div><div class=\"grid grid-cols-1 md:grid-cols-2 gap-5\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			for _, p := range projects {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<article class=\"hud-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-5\"><div class=\"space-y-4\"><div class=\"flex items-center justify-between gap-2 text-xs\"><span class=\"px-2.5 py-0.5 rounded-full bg-[#f5b847]/15 border border-[#f5b847]/40 text-[#fcd67c] font-semibold\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<article class=\"hud-card rounded-2xl p-6 flex flex-col justify-between space-y-5\"><div class=\"space-y-3\"><div class=\"flex items-center justify-between gap-2 text-xs\"><span class=\"px-2.5 py-0.5 rounded-full bg-[#f5b847]/15 border border-[#f5b847]/40 text-[#fcd67c] font-semibold\">")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var7 string
+				templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(p.Status)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 81, Col: 20}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</span> ")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				if p.Featured {
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<span class=\"text-[11px] text-[#c4b5fd]\">Featured</span>")
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</div><div><h3 class=\"text-lg font-bold text-white\"><a href=\"")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var8 string
+				templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL("/projects/" + p.Slug)).ResolveURL(ctx)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 90, Col: 56}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "\" class=\"hover:text-[#fcd67c] transition-colors\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var9 string
-				templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(p.Status)
+				templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(p.Title)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 235, Col: 20}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 91, Col: 20}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</span> ")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				if p.Featured {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<span class=\"text-[11px] text-[#c4b5fd]\">Featured</span>")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</div><div><h3 class=\"text-xl font-bold text-white\"><a href=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</a></h3><p class=\"text-xs text-[#c4b5fd] mt-1\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var10 string
-				templ_7745c5c3_Var10, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL("/projects/" + p.Slug)).ResolveURL(ctx)
+				templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(p.Tagline)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 244, Col: 56}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 94, Col: 59}
 				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var10)
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\" class=\"hover:text-[#fcd67c] transition-colors\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</p></div><p class=\"text-xs sm:text-sm text-slate-400 leading-relaxed\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var11 string
-				templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(p.Title)
+				templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(p.Summary)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 245, Col: 20}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 98, Col: 20}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</a></h3><p class=\"text-xs sm:text-sm text-[#c4b5fd] mt-1\">")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var12 string
-				templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs(p.Tagline)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 248, Col: 70}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "</p></div><p class=\"text-xs sm:text-sm text-slate-400 leading-relaxed\">")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var13 string
-				templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinStringErrs(p.Summary)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 252, Col: 20}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var13))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</p><div class=\"flex flex-wrap gap-1.5\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</p><div class=\"flex flex-wrap gap-1.5 pt-1\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				for _, tech := range p.Stack {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<span class=\"px-2.5 py-1 bg-[#171a38] border border-[#7c69d8]/25 rounded-md text-xs text-slate-300\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<span class=\"px-2.5 py-0.5 bg-[#171a38] border border-[#7c69d8]/25 rounded text-[11px] text-slate-300\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					var templ_7745c5c3_Var14 string
-					templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.JoinStringErrs(tech)
+					var templ_7745c5c3_Var12 string
+					templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs(tech)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 257, Col: 116}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 103, Col: 119}
 					}
-					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var14))
+					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</span>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "</span>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</div></div><div class=\"pt-4 border-t border-[#7c69d8]/15 flex flex-wrap items-center justify-between gap-3 text-xs\"><a href=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</div></div><div class=\"pt-4 border-t border-[#7c69d8]/15 flex items-center justify-between gap-3 text-xs\"><a href=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var15 string
-				templ_7745c5c3_Var15, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL("/projects/" + p.Slug)).ResolveURL(ctx)
+				var templ_7745c5c3_Var13 string
+				templ_7745c5c3_Var13, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL("/projects/" + p.Slug)).ResolveURL(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 263, Col: 54}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 109, Col: 54}
 				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var15)
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var13)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "\" class=\"text-[#f5b847] hover:text-[#fcd67c] font-semibold flex items-center gap-1.5\"><span>Read Architecture</span> <span aria-hidden=\"true\">&rarr;</span></a> ")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "\" class=\"text-[#f5b847] hover:text-[#fcd67c] font-semibold\">Details &rarr;</a> ")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				if p.RepoURL != "" {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "<a href=\"")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "<a href=\"")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					var templ_7745c5c3_Var16 string
-					templ_7745c5c3_Var16, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(p.RepoURL)).ResolveURL(ctx)
+					var templ_7745c5c3_Var14 string
+					templ_7745c5c3_Var14, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(p.RepoURL)).ResolveURL(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 268, Col: 43}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 113, Col: 43}
 					}
-					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var16)
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-slate-300 hover:text-white transition-colors\">GitHub Repo ↗</a>")
+					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</div></article>")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</div></section><!-- Section 03: Infrastructure Write-ups --><section id=\"writeups\" class=\"space-y-6 reveal-init\"><div class=\"space-y-2\"><h2 class=\"text-2xl sm:text-3xl font-bold text-white flex items-center gap-2\"><span class=\"text-[#f5b847]\">[ 03 ]</span> Infrastructure Write-ups</h2><p class=\"text-xs sm:text-sm text-slate-400 max-w-2xl\">Field notes on Linux storage, rootless containers, and pragmatic security hardening.</p></div><div class=\"grid grid-cols-1 md:grid-cols-2 gap-6\">")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			for _, w := range writeups {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "<article class=\"hud-card rounded-2xl p-6 flex flex-col justify-between space-y-4\"><div class=\"space-y-3\"><div class=\"flex items-center justify-between gap-2 text-[11px] text-slate-400\"><span class=\"text-[#fcd67c] font-semibold\">")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var17 string
-				templ_7745c5c3_Var17, templ_7745c5c3_Err = templ.JoinStringErrs(w.Category)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 294, Col: 64}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var17))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</span> <span>")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var18 string
-				templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.JoinStringErrs(w.PublishedAt)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 295, Col: 30}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var18))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, " &bull; ")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var19 string
-				templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.JoinStringErrs(w.ReadTime)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 295, Col: 52}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var19))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "</span></div><h3 class=\"text-lg font-bold text-white leading-snug\"><a href=\"")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var20 string
-				templ_7745c5c3_Var20, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL("/writeups/" + w.Slug)).ResolveURL(ctx)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 298, Col: 55}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var20)
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "\" class=\"hover:text-[#fcd67c] transition-colors\">")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var21 string
-				templ_7745c5c3_Var21, templ_7745c5c3_Err = templ.JoinStringErrs(w.Title)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 299, Col: 19}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var21))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "</a></h3><p class=\"text-xs sm:text-sm text-slate-400 leading-relaxed\">")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var22 string
-				templ_7745c5c3_Var22, templ_7745c5c3_Err = templ.JoinStringErrs(w.Summary)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 303, Col: 20}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var22))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "</p></div><div class=\"pt-3 border-t border-[#7c69d8]/15 flex flex-wrap items-center justify-between gap-2 text-xs\"><div class=\"flex flex-wrap gap-1.5\">")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				for _, tag := range w.Tags {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "<span class=\"px-2 py-0.5 rounded bg-[#131738] border border-[#7c69d8]/25 text-[11px] text-[#c4b5fd]\">#")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					var templ_7745c5c3_Var23 string
-					templ_7745c5c3_Var23, templ_7745c5c3_Err = templ.JoinStringErrs(tag)
-					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 310, Col: 117}
-					}
-					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var23))
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "</span>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-slate-300 hover:text-white transition-colors\">GitHub ↗</a>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "</div><a href=\"")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var24 string
-				templ_7745c5c3_Var24, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL("/writeups/" + w.Slug)).ResolveURL(ctx)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 313, Col: 54}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var24)
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "\" class=\"text-[#f5b847] hover:text-[#fcd67c] font-semibold\">Read &rarr;</a></div></article>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</div></article>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "</div></section><!-- Section 04: Technical Competencies --><section id=\"competency\" class=\"space-y-6 reveal-init\"><div class=\"space-y-2\"><h2 class=\"text-2xl sm:text-3xl font-bold text-white flex items-center gap-2\"><span class=\"text-[#f5b847]\">[ 04 ]</span> Technical Competencies</h2><p class=\"text-xs sm:text-sm text-slate-400\">Core engineering capabilities across operating systems, virtualization, and network security.</p></div><div class=\"grid grid-cols-1 md:grid-cols-3 gap-6\"><div class=\"hud-card rounded-2xl p-6 sm:p-7 space-y-4 flex flex-col justify-between\"><div class=\"space-y-4\"><div class=\"w-10 h-10 rounded-xl bg-[#2d1b54]/45 border border-[#8b5cf6]/35 flex items-center justify-center text-[#c4b5fd]\"><svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z\"></path></svg></div><div><h3 class=\"text-lg font-bold text-white\">Operating Systems</h3><p class=\"text-xs text-slate-400 mt-1\">Cross-platform OS administration, kernel tuning, and systemd hardening.</p></div><div class=\"p-3 bg-[#3b1d6b]/30 border border-[#8b5cf6]/35 rounded-xl\"><div class=\"text-xs font-bold text-[#fcd67c]\">Arch Linux (Daily Driver)</div><div class=\"text-[11px] text-[#c4b5fd] mt-0.5\">Debian, Fedora, RHEL &amp; Windows Server</div></div></div><div class=\"flex flex-wrap gap-1.5 pt-2\"><span class=\"px-2.5 py-1 bg-[#171a38] border border-[#7c69d8]/25 rounded-md text-xs text-slate-300\">systemd</span> <span class=\"px-2.5 py-1 bg-[#171a38] border border-[#7c69d8]/25 rounded-md text-xs text-slate-300\">Hyper-V Core</span> <span class=\"px-2.5 py-1 bg-[#171a38] border border-[#7c69d8]/25 rounded-md text-xs text-slate-300\">Bash / POSIX</span></div></div><div class=\"hud-card rounded-2xl p-6 sm:p-7 space-y-4 flex flex-col justify-between\"><div class=\"space-y-4\"><div class=\"w-10 h-10 rounded-xl bg-[#233478]/45 border border-[#818cf8]/35 flex items-center justify-center text-[#f5b847]\"><svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10\"></path></svg></div><div><h3 class=\"text-lg font-bold text-white\">Containers &amp; Storage</h3><p class=\"text-xs text-slate-400 mt-1\">Rootless container isolation, hypervisors, and Btrfs CoW storage pools.</p></div><div class=\"p-3 bg-[#1e2755]/35 border border-[#818cf8]/35 rounded-xl\"><div class=\"text-xs font-bold text-[#c4b5fd]\">Rootless Pod Architecture</div><div class=\"text-[11px] text-slate-400 mt-0.5\">cgroups v2 + Namespaces + Distroless</div></div></div><div class=\"flex flex-wrap gap-1.5 pt-2\"><span class=\"px-2.5 py-1 bg-[#171a38] border border-[#7c69d8]/25 rounded-md text-xs text-slate-300\">Podman / LXC</span> <span class=\"px-2.5 py-1 bg-[#171a38] border border-[#7c69d8]/25 rounded-md text-xs text-slate-300\">Proxmox VE</span> <span class=\"px-2.5 py-1 bg-[#171a38] border border-[#7c69d8]/25 rounded-md text-xs text-slate-300\">Btrfs / Snapper</span></div></div><div class=\"hud-card rounded-2xl p-6 sm:p-7 space-y-4 flex flex-col justify-between\"><div class=\"space-y-4\"><div class=\"w-10 h-10 rounded-xl bg-[#2d1b54]/45 border border-[#8b5cf6]/35 flex items-center justify-center text-[#c4b5fd]\"><svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9\"></path></svg></div><div><h3 class=\"text-lg font-bold text-white\">Networking &amp; Security</h3><p class=\"text-xs text-slate-400 mt-1\">L2/L3 VLAN segmentation, firewall rulesets, and reverse-proxy TLS.</p></div><div class=\"p-3 bg-[#3b1d6b]/30 border border-[#8b5cf6]/35 rounded-xl\"><div class=\"text-xs font-bold text-[#fcd67c]\">Hardened Perimeter</div><div class=\"text-[11px] text-slate-400 mt-0.5\">nftables + Caddy/Nginx + PostgreSQL 18</div></div></div><div class=\"flex flex-wrap gap-1.5 pt-2\"><span class=\"px-2.5 py-1 bg-[#171a38] border border-[#7c69d8]/25 rounded-md text-xs text-slate-300\">TCP/IP &amp; VLAN</span> <span class=\"px-2.5 py-1 bg-[#171a38] border border-[#7c69d8]/25 rounded-md text-xs text-slate-300\">Linux Bridge</span> <span class=\"px-2.5 py-1 bg-[#171a38] border border-[#7c69d8]/25 rounded-md text-xs text-slate-300\">Go &amp; CI/CD</span></div></div></div></section><!-- Section 05: Contact & Resume --><section id=\"contact\" class=\"pt-12 border-t border-[#7c69d8]/20 space-y-8 reveal-init\"><div class=\"space-y-2\"><h2 class=\"text-2xl sm:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-[#dcd6fa] to-[#fcd67c]\"><span class=\"text-[#f5b847]\">[ 05 ]</span> Get in Touch</h2><p class=\"text-xs sm:text-sm text-slate-400 max-w-xl\">Open for infrastructure engineering inquiries, Linux systems administration, and container architecture.</p></div><div class=\"grid grid-cols-1 sm:grid-cols-3 gap-5\"><!-- GitHub Card --><a href=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "</div></section><!-- Section 3: Contact --><section id=\"contact\" class=\"pt-10 border-t border-[#7c69d8]/20 space-y-6 reveal-init\"><div class=\"space-y-1.5\"><h2 class=\"text-xl sm:text-2xl font-bold text-white\"><span class=\"text-[#f5b847]\">[ 02 ]</span> Contact</h2><p class=\"text-xs sm:text-sm text-slate-400\">Open for infrastructure &amp; systems engineering inquiries.</p></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var25 string
-			templ_7745c5c3_Var25, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(meta.GitHubURL)).ResolveURL(ctx)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 419, Col: 42}
+			{
+				templ_7745c5c3_ElementWriter := templ_7745c5c3_Buffer
+				templ_7745c5c3_Buffer := templ.GetBuffer()
+				var templ_7745c5c3_ElementScripts []templ.ComponentScript
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "<div class=\"")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var15 = []any{contactGridClass(meta.CVURL != "")}
+				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var15...)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var16 string
+				templ_7745c5c3_Var16, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.CSSClasses(templ_7745c5c3_Var15).String()).Resolve(ctx)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 1, Col: 0}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var16)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "\"")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templ.RenderScriptItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_ElementScripts...)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteTo(templ_7745c5c3_ElementWriter)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ.ReleaseBuffer(templ_7745c5c3_Buffer)
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var25)
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"hud-card p-5 sm:p-6 rounded-2xl flex flex-col justify-between group\"><div><div class=\"text-xs text-[#f5b847] mb-2 flex items-center justify-between font-bold\"><span>GITHUB</span> <span class=\"text-slate-500 group-hover:text-[#f5b847] transition-colors\" aria-hidden=\"true\">↗</span></div><div class=\"text-base sm:text-lg font-bold text-white\">")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			var templ_7745c5c3_Var26 string
-			templ_7745c5c3_Var26, templ_7745c5c3_Err = templ.JoinStringErrs("@NGxID18")
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 429, Col: 74}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var26))
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 40, "</div><div class=\"text-xs text-slate-400 mt-1\">Source code, homelab &amp; systems tooling</div></div><div class=\"mt-4 text-xs text-[#c4b5fd] group-hover:text-[#fcd67c]\">Visit Profile &rarr;</div></a><!-- Primary Email Card --><div class=\"hud-card p-5 sm:p-6 rounded-2xl flex flex-col justify-between\"><div><div class=\"text-xs text-[#c4b5fd] mb-2 font-bold\">PRIMARY EMAIL</div><a href=\"")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			var templ_7745c5c3_Var27 string
-			templ_7745c5c3_Var27, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL("mailto:" + meta.ContactEmail)).ResolveURL(ctx)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 439, Col: 61}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var27)
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "\" class=\"text-xs sm:text-sm font-bold text-white hover:text-[#fcd67c] break-all transition-colors\">")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			var templ_7745c5c3_Var28 string
-			templ_7745c5c3_Var28, templ_7745c5c3_Err = templ.JoinStringErrs(meta.ContactEmail)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 440, Col: 27}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var28))
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "><a href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, "</a></div><div class=\"mt-4 flex items-center gap-4 text-xs\"><a href=\"")
+			var templ_7745c5c3_Var17 string
+			templ_7745c5c3_Var17, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(meta.GitHubURL)).ResolveURL(ctx)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 136, Col: 42}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var17)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var29 string
-			templ_7745c5c3_Var29, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL("mailto:" + meta.ContactEmail)).ResolveURL(ctx)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 444, Col: 61}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var29)
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"hud-card p-5 rounded-2xl flex flex-col justify-between group\"><div><div class=\"text-xs text-[#f5b847] mb-2 flex items-center justify-between font-bold\"><span>GITHUB</span> <span class=\"text-slate-500 group-hover:text-[#f5b847] transition-colors\" aria-hidden=\"true\">↗</span></div><div class=\"text-base font-bold text-white\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, "\" class=\"text-[#f5b847] hover:text-[#fcd67c] font-semibold\">Send Email &rarr;</a> <button type=\"button\" data-copy=\"")
+			var templ_7745c5c3_Var18 string
+			templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.JoinStringErrs("@NGxID18")
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 146, Col: 63}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var18))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var30 string
-			templ_7745c5c3_Var30, templ_7745c5c3_Err = templruntime.NewAttributeExpression(meta.ContactEmail).Resolve(ctx)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 449, Col: 37}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var30)
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</div></div><div class=\"mt-4 text-xs text-[#c4b5fd] group-hover:text-[#fcd67c]\">Visit Profile &rarr;</div></a><div class=\"hud-card p-5 rounded-2xl flex flex-col justify-between\"><div><div class=\"text-xs text-[#c4b5fd] mb-2 font-bold\">EMAIL</div><a href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, "\" class=\"text-slate-400 hover:text-white transition-colors cursor-pointer\">Copy Address</button></div></div><!-- Resume / CV Card --><div class=\"hud-card p-5 sm:p-6 rounded-2xl flex flex-col justify-between\"><div><div class=\"text-xs text-[#f5b847] mb-2 font-bold\">RESUME / CV</div>")
+			var templ_7745c5c3_Var19 string
+			templ_7745c5c3_Var19, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL("mailto:" + meta.ContactEmail)).ResolveURL(ctx)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 154, Col: 61}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var19)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "\" class=\"text-xs sm:text-sm font-bold text-white hover:text-[#fcd67c] break-all transition-colors\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var20 string
+			templ_7745c5c3_Var20, templ_7745c5c3_Err = templ.JoinStringErrs(meta.ContactEmail)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 155, Col: 27}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var20))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "</a></div><div class=\"mt-4 flex items-center gap-4 text-xs\"><a href=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var21 string
+			templ_7745c5c3_Var21, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL("mailto:" + meta.ContactEmail)).ResolveURL(ctx)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 159, Col: 61}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var21)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "\" class=\"text-[#f5b847] hover:text-[#fcd67c] font-semibold\">Send Email &rarr;</a> <button type=\"button\" data-copy=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var22 string
+			templ_7745c5c3_Var22, templ_7745c5c3_Err = templruntime.NewAttributeExpression(meta.ContactEmail).Resolve(ctx)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 164, Col: 37}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var22)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "\" class=\"text-slate-400 hover:text-white transition-colors cursor-pointer\">Copy</button></div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if meta.CVURL != "" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "<div class=\"text-base sm:text-lg font-bold text-white\">Curriculum Vitae</div><div class=\"text-xs text-slate-400 mt-1\">PDF summary of experience &amp; stack</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<a href=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "<div class=\"text-base sm:text-lg font-bold text-slate-200\">CV Ready Slot</div><div class=\"text-xs text-slate-400 mt-1\">Place cv.pdf in web/static/docs/ or set CV_URL</div>")
+				var templ_7745c5c3_Var23 string
+				templ_7745c5c3_Var23, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(meta.CVURL)).ResolveURL(ctx)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 174, Col: 39}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var23)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 47, "</div><div class=\"mt-4 text-xs\">")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			if meta.CVURL != "" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, "<a href=\"")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var31 string
-				templ_7745c5c3_Var31, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(meta.CVURL)).ResolveURL(ctx)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `web/components/home.templ`, Line: 472, Col: 41}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var31)
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 49, "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-[#fcd67c] hover:text-white font-semibold\">Download PDF ↗</a>")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 50, "<span class=\"text-slate-500 italic\">PDF not attached yet</span>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"hud-card p-5 rounded-2xl flex flex-col justify-between group\"><div><div class=\"text-xs text-[#f5b847] mb-2 flex items-center justify-between font-bold\"><span>RESUME / CV</span> <span class=\"text-slate-500 group-hover:text-[#f5b847] transition-colors\" aria-hidden=\"true\">↗</span></div><div class=\"text-base font-bold text-white\">Curriculum Vitae</div></div><div class=\"mt-4 text-xs text-[#fcd67c]\">Download PDF ↗</div></a>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 51, "</div></div></div></section></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "</div></section></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
