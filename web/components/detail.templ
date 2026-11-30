@@ -1,0 +1,140 @@
+package components
+
+import "github.com/NGxID18/Portofolio/internal/store"
+
+templ ProjectDetailPage(meta PageMeta, p store.Project) {
+	@Layout(meta) {
+		<article class="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+			<div class="space-y-4">
+				<a href="/#projects" class="inline-flex items-center gap-2 text-xs text-[#c4b5fd] hover:text-[#fcd67c] transition-colors">
+					<span aria-hidden="true">&larr;</span>
+					<span>Back to Projects</span>
+				</a>
+
+				<div class="flex flex-wrap items-center gap-3 text-xs">
+					<span class="px-3 py-1 rounded-full bg-[#f5b847]/15 border border-[#f5b847]/40 text-[#fcd67c] font-semibold">
+						{ p.Status }
+					</span>
+					for _, tech := range p.Stack {
+						<span class="px-2.5 py-1 rounded-md bg-[#171a38] border border-[#7c69d8]/25 text-slate-300">{ tech }</span>
+					}
+				</div>
+
+				<h1 class="text-3xl sm:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-white via-[#dcd6fa] to-[#fcd67c]">
+					{ p.Title }
+				</h1>
+				<p class="text-sm sm:text-base text-[#c4b5fd]">{ p.Tagline }</p>
+			</div>
+
+			<div class="hud-card rounded-2xl p-6 sm:p-8 space-y-6">
+				<div class="space-y-2">
+					<h2 class="text-xs text-[#f5b847] font-semibold uppercase tracking-wider">Overview</h2>
+					<p class="text-sm text-slate-300 leading-relaxed">{ p.Summary }</p>
+				</div>
+
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+					for _, h := range p.Highlights {
+						<div class="p-4 rounded-xl bg-white/[0.02] border border-[#7c69d8]/20 space-y-1.5">
+							<h3 class="text-sm font-bold text-white">
+								<span class="text-[#f5b847]">{ h.Index }.</span> { h.Title }
+							</h3>
+							<p class="text-xs text-slate-400 leading-relaxed">{ h.Description }</p>
+						</div>
+					}
+				</div>
+
+				<div class="p-4 sm:p-5 bg-[#080918]/80 border border-[#7c69d8]/25 rounded-xl space-y-2">
+					<div class="text-xs text-[#f5b847] font-semibold uppercase tracking-wider">Architecture</div>
+					<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">{ p.Architecture }</p>
+				</div>
+
+				<div class="flex flex-wrap gap-3 pt-2">
+					if p.RepoURL != "" {
+						<a
+							href={ templ.SafeURL(p.RepoURL) }
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1a1738] hover:bg-[#f5b847]/15 text-white hover:text-[#fcd67c] text-xs sm:text-sm rounded-full border border-[#7c69d8]/35 hover:border-[#f5b847]/60 transition-colors"
+						>
+							<span>GitHub Repository ↗</span>
+						</a>
+					}
+					if p.LiveURL != "" {
+						<a
+							href={ templ.SafeURL(p.LiveURL) }
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#f5b847] text-[#060713] font-bold text-xs sm:text-sm rounded-full"
+						>
+							<span>Live Demo ↗</span>
+						</a>
+					}
+				</div>
+			</div>
+		</article>
+	}
+}
+
+templ WriteupDetailPage(meta PageMeta, w store.Writeup) {
+	@Layout(meta) {
+		<article class="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+			<div class="space-y-4">
+				<a href="/#writeups" class="inline-flex items-center gap-2 text-xs text-[#c4b5fd] hover:text-[#fcd67c] transition-colors">
+					<span aria-hidden="true">&larr;</span>
+					<span>Back to Write-ups</span>
+				</a>
+
+				<div class="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+					<span class="px-3 py-1 rounded-full bg-[#2d1b54]/50 border border-[#8b5cf6]/35 text-[#fcd67c] font-semibold">
+						{ w.Category }
+					</span>
+					<span>{ w.PublishedAt }</span>
+					<span>&bull;</span>
+					<span>{ w.ReadTime }</span>
+				</div>
+
+				<h1 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+					{ w.Title }
+				</h1>
+				<p class="text-sm sm:text-base text-slate-300 leading-relaxed">{ w.Summary }</p>
+
+				<div class="flex flex-wrap gap-1.5">
+					for _, tag := range w.Tags {
+						<span class="px-2.5 py-0.5 rounded bg-[#131738] border border-[#7c69d8]/25 text-xs text-[#c4b5fd]">#{ tag }</span>
+					}
+				</div>
+			</div>
+
+			<div class="hud-card rounded-2xl p-6 sm:p-8 space-y-6">
+				for _, sec := range w.Sections {
+					<section class="space-y-3">
+						<h2 class="text-lg sm:text-xl font-bold text-[#fcd67c]">{ sec.Heading }</h2>
+						<p class="text-sm text-slate-300 leading-relaxed">{ sec.Body }</p>
+						if sec.Code != "" {
+							<pre class="p-4 rounded-xl bg-[#080918] border border-[#7c69d8]/25 text-xs text-[#c4b5fd] overflow-x-auto terminal-scroll"><code>{ sec.Code }</code></pre>
+						}
+					</section>
+				}
+			</div>
+		</article>
+	}
+}
+
+templ NotFoundPage(meta PageMeta) {
+	@Layout(meta) {
+		<section class="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+			<div class="hud-card rounded-2xl p-8 sm:p-10 text-center space-y-5">
+				<div class="text-4xl sm:text-5xl font-extrabold text-[#f5b847]">404</div>
+				<h1 class="text-xl sm:text-2xl font-bold text-white">Route Not Found</h1>
+				<p class="text-xs sm:text-sm text-slate-400">
+					The requested resource does not exist on this host.
+				</p>
+				<div class="pt-2">
+					<a href="/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#f5b847] text-[#060713] font-bold text-xs sm:text-sm hover:bg-[#fcd67c] transition-colors">
+						&larr; Return Home
+					</a>
+				</div>
+			</div>
+		</section>
+	}
+}

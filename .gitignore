@@ -1,6 +1,10 @@
-# Compiled binaries & downloaded local CLI tools
+# Compiled binaries, profiles & downloaded local CLI tools
 /bin/
 /.tools/
+*.exe
+*.out
+*.prof
+*.cover
 
 # Generated frontend bundles (rebuilt by Containerfile / make build)
 web/static/css/output.css
@@ -11,10 +15,13 @@ node_modules/
 coverage.out
 *.test
 
-# Environment & local secrets
+# Environment, secrets & private keys
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
 
 # Logs & temporary files
 *.log
@@ -47,6 +54,12 @@ Thumbs.db
 /.claude/
 /.cursor/
 /.codex/
+/.gemini/
+/.windsurf/
+/.windsurfrules
+/.cursorrules
+/.clinerules
+/.aider*
 /AGENTS.md
 /CLAUDE.md
 /GEMINI.md

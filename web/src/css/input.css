@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-midnight: #060713;
+  --color-surface: #0c0f24;
+  --color-lilac: #c4b5fd;
+  --color-violet: #8b5cf6;
+  --color-amber-lantern: #f5b847;
+  --color-gold-lantern: #fcd67c;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-mono);
+    letter-spacing: -0.015em;
+    background-color: var(--color-midnight);
+    color: #e2e8f0;
+  }
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(139, 92, 246, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* GPU-friendly radial glows (no filter: blur(>50px) on animated elements) */
+.ambient-glow-blue {
+  background: radial-gradient(circle at center, rgba(46, 62, 143, 0.28) 0%, rgba(24, 35, 82, 0.12) 45%, transparent 72%);
+}
+
+.ambient-glow-violet {
+  background: radial-gradient(circle at center, rgba(139, 92, 246, 0.22) 0%, rgba(91, 43, 157, 0.1) 45%, transparent 72%);
+}
+
+.ambient-glow-amber {
+  background: radial-gradient(circle at center, rgba(245, 184, 71, 0.16) 0%, rgba(224, 90, 111, 0.06) 45%, transparent 72%);
+}
+
+.hud-card {
+  position: relative;
+  background: rgba(12, 15, 36, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(147, 130, 220, 0.18);
+  transition-property: transform, border-color, box-shadow;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hud-card:hover {
+  border-color: rgba(245, 184, 71, 0.5);
+  box-shadow: 0 18px 36px -14px rgba(245, 184, 71, 0.18), 0 0 26px rgba(139, 92, 246, 0.14);
+  transform: translateY(-2px);
+}
+
+.reveal-init {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.terminal-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.terminal-scroll::-webkit-scrollbar-track {
+  background: rgba(13, 15, 38, 0.55);
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(124, 105, 216, 0.35);
+  border-radius: 4px;
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 184, 71, 0.55);
+}
+
+.htmx-indicator {
+  display: none;
+}
+
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-init {
+    opacity: 1;
+    transform: none;
+  }
+  .hud-card:hover {
+    transform: none;
+  }
+}
