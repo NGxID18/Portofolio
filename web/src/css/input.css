@@ -70,6 +70,7 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+    scroll-snap-type: none !important;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

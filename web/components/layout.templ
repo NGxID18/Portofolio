@@ -2,7 +2,7 @@ package components
 
 templ Layout(meta PageMeta) {
 	<!DOCTYPE html>
-	<html lang="en" class="scroll-smooth scroll-pt-20">
+	<html lang="en" class="scroll-smooth scroll-pt-16 snap-y snap-proximity">
 		<head>
 			<meta charset="UTF-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -82,7 +82,7 @@ templ Layout(meta PageMeta) {
 				</nav>
 			</header>
 
-			<main class="relative z-10 flex-1 w-full py-14 sm:py-20 space-y-20 sm:space-y-24">
+			<main class="relative z-10 flex-1 w-full">
 				{ children... }
 			</main>
 
