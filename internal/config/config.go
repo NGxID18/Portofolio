@@ -13,13 +13,10 @@ type Config struct {
 	Host         string
 	Port         string
 	AppEnv       string
-	CookieSecure bool
 	SiteURL      string
 	ContactEmail string
 	GitHubURL    string
 	CVURL        string
-	DatabaseURL  string
-	ValkeyURL    string
 }
 
 // Load parses configuration from environment variables with safe defaults.
@@ -33,19 +30,15 @@ func Load() (Config, error) {
 	}
 
 	appEnv := strings.ToLower(getEnv("APP_ENV", "development"))
-	cookieSecure := getEnvBool("COOKIE_SECURE", appEnv == "production")
 
 	return Config{
 		Host:         getEnv("HOST", "0.0.0.0"),
 		Port:         port,
 		AppEnv:       appEnv,
-		CookieSecure: cookieSecure,
 		SiteURL:      strings.TrimRight(getEnv("SITE_URL", "http://localhost:"+port), "/"),
 		ContactEmail: getEnv("CONTACT_EMAIL", "ngxid18@gmail.com"),
 		GitHubURL:    getEnv("GITHUB_URL", "https://github.com/NGxID18"),
 		CVURL:        strings.TrimSpace(os.Getenv("CV_URL")),
-		DatabaseURL:  strings.TrimSpace(os.Getenv("DATABASE_URL")),
-		ValkeyURL:    strings.TrimSpace(os.Getenv("VALKEY_URL")),
 	}, nil
 }
 
@@ -67,16 +60,4 @@ func getEnv(key, fallback string) string {
 		}
 	}
 	return fallback
-}
-
-func getEnvBool(key string, fallback bool) bool {
-	v, ok := os.LookupEnv(key)
-	if !ok {
-		return fallback
-	}
-	parsed, err := strconv.ParseBool(strings.TrimSpace(v))
-	if err != nil {
-		return fallback
-	}
-	return parsed
 }

@@ -3,7 +3,6 @@ package store
 import (
 	"context"
 	"errors"
-	"time"
 )
 
 // ErrNotFound is returned when a requested project does not exist.
@@ -31,22 +30,10 @@ type Project struct {
 	Status       string
 }
 
-// ProjectStore reads portfolio projects (backed by seed data now, PostgreSQL 18 sqlc in Phase 4).
+// ProjectStore reads portfolio projects.
 type ProjectStore interface {
 	ListProjects(ctx context.Context) ([]Project, error)
 	GetProjectBySlug(ctx context.Context, slug string) (Project, error)
-}
-
-// Cache abstracts TTL key-value storage (in-memory default, optional Valkey 8 / Redis).
-type Cache interface {
-	Get(ctx context.Context, key string) ([]byte, bool, error)
-	Set(ctx context.Context, key string, value []byte, ttl time.Duration) error
-	Delete(ctx context.Context, key string) error
-}
-
-// RateLimiter abstracts per-key request throttling (in-memory default, optional Valkey 8 / Redis).
-type RateLimiter interface {
-	Allow(ctx context.Context, key string) (bool, error)
 }
 
 // ReadinessChecker checks whether a backing dependency is healthy for /readyz.

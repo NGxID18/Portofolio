@@ -6,8 +6,6 @@ import (
 	"net/http"
 	"strings"
 	"time"
-
-	"github.com/NGxID18/Portofolio/internal/store"
 )
 
 const defaultCSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
@@ -74,26 +72,6 @@ func MaxBodyBytes(limit int64) func(http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			if r.Body != nil {
 				r.Body = http.MaxBytesReader(w, r.Body, limit)
-			}
-			next.ServeHTTP(w, r)
-		})
-	}
-}
-
-// RateLimit enforces a per-IP request limit via the store.RateLimiter interface.
-func RateLimit(limiter store.RateLimiter, logger *slog.Logger) func(http.Handler) http.Handler {
-	return func(next http.Handler) http.Handler {
-		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			allowed, err := limiter.Allow(r.Context(), ClientIP(r))
-			if err != nil {
-				logger.Warn("rate_limiter_error", "error", err)
-				next.ServeHTTP(w, r)
-				return
-			}
-			if !allowed {
-				w.Header().Set("Retry-After", "60")
-				http.Error(w, http.StatusText(http.StatusTooManyRequests), http.StatusTooManyRequests)
-				return
 			}
 			next.ServeHTTP(w, r)
 		})

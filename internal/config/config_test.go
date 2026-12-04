@@ -6,7 +6,6 @@ func TestLoadDefaults(t *testing.T) {
 	t.Setenv("PORT", "")
 	t.Setenv("HOST", "")
 	t.Setenv("APP_ENV", "")
-	t.Setenv("COOKIE_SECURE", "")
 
 	cfg, err := Load()
 	if err != nil {
@@ -14,9 +13,6 @@ func TestLoadDefaults(t *testing.T) {
 	}
 	if cfg.Addr() != "0.0.0.0:8080" {
 		t.Fatalf("Addr() = %q, want 0.0.0.0:8080", cfg.Addr())
-	}
-	if cfg.CookieSecure {
-		t.Fatalf("CookieSecure = true in development, want false")
 	}
 	if cfg.ContactEmail == "" || cfg.GitHubURL == "" {
 		t.Fatalf("expected non-empty default contact details")
@@ -35,8 +31,8 @@ func TestLoadOverridesAndValidation(t *testing.T) {
 	if cfg.Addr() != "127.0.0.1:9090" {
 		t.Fatalf("Addr() = %q, want 127.0.0.1:9090", cfg.Addr())
 	}
-	if !cfg.CookieSecure {
-		t.Fatalf("CookieSecure = false in production, want true")
+	if cfg.IsDevelopment() {
+		t.Fatalf("IsDevelopment() = true in production, want false")
 	}
 
 	t.Setenv("PORT", "99999")

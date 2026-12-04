@@ -40,7 +40,7 @@ func ProjectDetailPage(meta PageMeta, p store.Project) templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<article class=\"w-full max-w-4xl mx-auto px-4 sm:px-6 space-y-8\"><div class=\"space-y-4\"><a href=\"/#projects\" class=\"inline-flex items-center gap-2 text-xs text-[#c4b5fd] hover:text-[#fcd67c] transition-colors\"><span aria-hidden=\"true\">&larr;</span> <span>Back to Projects</span></a><div class=\"flex flex-wrap items-center gap-2.5 text-xs\"><span class=\"px-3 py-1 rounded-full bg-[#f5b847]/15 border border-[#f5b847]/40 text-[#fcd67c] font-semibold\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<article class=\"w-full px-4 sm:px-8 lg:px-12 xl:px-16 space-y-8\"><div class=\"space-y-4\"><a href=\"/#projects\" class=\"inline-flex items-center gap-2 text-xs text-[#c4b5fd] hover:text-[#fcd67c] transition-colors\"><span aria-hidden=\"true\">&larr;</span> <span>Back to Projects</span></a><div class=\"flex flex-wrap items-center gap-2.5 text-xs\"><span class=\"px-3 py-1 rounded-full bg-[#f5b847]/15 border border-[#f5b847]/40 text-[#fcd67c] font-semibold\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

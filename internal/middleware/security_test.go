@@ -7,9 +7,6 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
-	"time"
-
-	"github.com/NGxID18/Portofolio/internal/store"
 )
 
 func TestSecurityHeaders(t *testing.T) {
@@ -53,29 +50,5 @@ func TestRecovererDoesNotLeakPanic(t *testing.T) {
 	}
 	if strings.Contains(rec.Body.String(), "secret") {
 		t.Fatalf("panic payload leaked to client: %q", rec.Body.String())
-	}
-}
-
-func TestRateLimitEnforces429(t *testing.T) {
-	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
-	limiter := store.NewMemoryRateLimiter(1, time.Minute)
-	h := RateLimit(limiter, logger)(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		w.WriteHeader(http.StatusOK)
-	}))
-
-	req1 := httptest.NewRequest(http.MethodGet, "/api/cli", nil)
-	req1.RemoteAddr = "192.0.2.10:1234"
-	rec1 := httptest.NewRecorder()
-	h.ServeHTTP(rec1, req1)
-	if rec1.Code != http.StatusOK {
-		t.Fatalf("first request status = %d, want 200", rec1.Code)
-	}
-
-	req2 := httptest.NewRequest(http.MethodGet, "/api/cli", nil)
-	req2.RemoteAddr = "192.0.2.10:5678"
-	rec2 := httptest.NewRecorder()
-	h.ServeHTTP(rec2, req2)
-	if rec2.Code != http.StatusTooManyRequests {
-		t.Fatalf("second request status = %d, want 429", rec2.Code)
 	}
 }
